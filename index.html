@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methods, Loops, and Switches</title>
+</head>
+<body>
+    <h1>JavaScript Methods, Loops, and Switches Demo</h1>
+
+    <button onclick="runProject()">Run Project</button>
+
+    <h2>Output:</h2>
+    <div id="output"></div>
+
+    <script>
+        function runProject() {
+            let output = "";
+
+            // 1. Printing a random set of numbers using a loop
+            output += "<strong>Random numbers:</strong> ";
+            for (let i = 0; i < 5; i++) { // loop 5 times
+                let randomNum = Math.random() * 100; // random number between 0 and 100
+                output += randomNum.toFixed(2) + " "; // round to 2 decimal places
+            }
+            output += "<br><br>";
+
+            // 2. Displaying the current date using Date() method
+            let currentDate = new Date(); // in-built Date method
+            output += `<strong>Current Date:</strong> ${currentDate.toDateString()} <br><br>`;
+
+            // 3. Displaying a rounded random number using Math.round()
+            let randomNumber = Math.random() * 50; // random number between 0 and 50
+            let roundedNumber = Math.round(randomNumber); // round to nearest integer
+            output += `<strong>Random number (rounded):</strong> ${roundedNumber} <br><br>`;
+
+            // 4. Using switch to describe the rounded number
+            output += `<strong>Description:</strong> `;
+            switch(true) {
+                case (roundedNumber < 10):
+                    output += "Small number";
+                    break;
+                case (roundedNumber >= 10 && roundedNumber < 30):
+                    output += "Medium number";
+                    break;
+                case (roundedNumber >= 30):
+                    output += "Large number";
+                    break;
+                default:
+                    output += "Unknown";
+            }
+
+            document.getElementById("output").innerHTML = output;
+        }
+    </script>
+</body>
+</html>
